@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Task Manager</title>
+<style>
+body { margin: 0; font-family: 'Trebuchet MS', Arial, sans-serif; background: linear-gradient(135deg, #ffecd2, #c2e9fb, #e0c3fc); color: #2d1b4e; }
+header { background: linear-gradient(120deg, #ff512f, #dd2476, #6a11cb, #00c6ff); color: white; text-align: center; padding: 30px 15px 45px; border-radius: 0 0 50% 50% / 0 0 35px 35px; }
+header a { color: #fff3a3; font-weight: bold; }
+main { max-width: 700px; margin: 25px auto; padding: 0 15px; counter-reset: done pending; }
+section { padding: 20px; margin-bottom: 20px; border-radius: 20px; box-shadow: 0 6px 18px rgba(106,17,203,0.15); transition: transform 0.3s; }
+section:hover { transform: translateY(-5px); }
+section:nth-of-type(1) { background: #fff3b0; }
+section:nth-of-type(2) { background: #d4f5ff; }
+section:nth-of-type(3) { background: #ffe0ef; }
+section:nth-of-type(4) { background: #e2ffd9; }
+.dashboard { text-align: center; border-top: 6px solid #ff8c00; }
+h3 { color: #dd2476; }
+form label { display: block; font-weight: bold; margin-bottom: 15px; }
+input[type="text"], input[type="date"], select { display: block; width: 100%; box-sizing: border-box; padding: 10px; margin-top: 5px; border: 2px solid #d9c6f5; border-radius: 10px; }
+input:focus, select:focus { border-color: #ff5e98; outline: none; }
+button { background: linear-gradient(90deg, #ff512f, #dd2476); color: white; border: none; border-radius: 25px; padding: 12px 30px; cursor: pointer; transition: 0.3s; }
+button:hover { transform: scale(1.08); }
+ul { list-style: none; padding: 0; }
+li label { display: block; padding: 12px; margin-bottom: 8px; border-radius: 12px; cursor: pointer; transition: 0.3s; }
+li label:hover { padding-left: 22px; }
+li:nth-child(1) label { background: #ffadad; }
+li:nth-child(2) label { background: #ffd6a5; }
+li:nth-child(3) label { background: #fdffb6; }
+li:nth-child(4) label { background: #caffbf; }
+li:nth-child(5) label { background: #9bf6ff; }
+li:nth-child(6) label { background: #bdb2ff; }
+input[type="checkbox"] { accent-color: #6a11cb; counter-increment: pending; }
+input[type="checkbox"]:checked { counter-increment: done; }
+input:checked + span { text-decoration: line-through; color: #666; }
+main:has(#t1:checked) { --t1: 1; }
+main:has(#t2:checked) { --t2: 1; }
+main:has(#t3:checked) { --t3: 1; }
+main:has(#t4:checked) { --t4: 1; }
+main:has(#t5:checked) { --t5: 1; }
+main:has(#t6:checked) { --t6: 1; }
+.bar { height: 18px; background: white; border-radius: 10px; overflow: hidden; }
+.fill { height: 100%; width: calc((var(--t1,0) + var(--t2,0) + var(--t3,0) + var(--t4,0) + var(--t5,0) + var(--t6,0)) * 100% / 6); background: linear-gradient(90deg, #ff512f, #ffd200, #38ef7d, #00c6ff, #8e2de2); transition: width 0.5s; }
+.pending::after { content: counter(pending); }
+.done::after { content: counter(done); }
+footer { text-align: center; padding: 15px; background: linear-gradient(90deg, #6a11cb, #dd2476); color: white; }
+@media (max-width: 600px) { header h1 { font-size: 24px; } button { width: 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h2>You are welcomed by Innovators</h2>
+  <h1>My Study Planner</h1>
+  <p>Welcome, Basima! Organise your day. Achieve your goals.</p>
+  <a href="https://www.example.com">My College Website</a>
+</header>
+<main>
+  <section class="dashboard">
+    <h2>My Dashboard</h2>
+    <p>Tick a task and watch your progress grow ✨</p>
+  </section>
+  <section>
+    <h3>Add a New Task</h3>
+    <form>
+      <label>Task Name: <input type="text" placeholder="Enter your task"></label>
+      <label>Deadline: <input type="date"></label>
+      <label>Priority: <select><option>High</option><option>Medium</option><option>Low</option></select></label>
+      <label>Category: <select><option>Study</option><option>Exam</option><option>Project</option><option>Personal</option></select></label>
+      <button type="button">Add Task</button>
+    </form>
+  </section>
+  <section>
+    <h3>My Tasks</h3>
+    <ul>
+      <li><label><input type="checkbox" id="t1"> <span>Complete HTML practice</span></label></li>
+      <li><label><input type="checkbox" id="t2"> <span>Prepare for internal exam</span></label></li>
+      <li><label><input type="checkbox" id="t3"> <span>Work on mini project</span></label></li>
+      <li><label><input type="checkbox" id="t4"> <span>Revise today's class notes</span></label></li>
+      <li><label><input type="checkbox" id="t5"> <span>Submit assignment</span></label></li>
+      <li><label><input type="checkbox" id="t6"> <span>Practice coding for 30 minutes</span></label></li>
+    </ul>
+  </section>
+  <section>
+    <h3>Task Progress</h3>
+    <div class="bar"><div class="fill"></div></div>
+    <p class="pending">Pending Tasks: </p>
+    <p class="done">Completed Tasks: </p>
+  </section>
+</main>
+<footer>Created by a CSE Career Launchpad student</footer>
+</body>
+</html>
